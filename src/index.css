@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+
+  --color-violet-glow: #8b5cf6;
+  --color-violet-bright: #a78bfa;
+  --color-purple-deep: #4c1d95;
+  --color-space-black: #030307;
+}
+
+/* Base resets for a premium editorial dark theme */
+:root {
+  color-scheme: dark;
+  background-color: #030307;
+  color: #f3f4f6;
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: #030307;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dynamic Rotating Animations for Blackhole Portal Orbits */
+@keyframes spin-clockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-counterclockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes flare-glow {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scaleY(1);
+    filter: blur(1.5px) brightness(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scaleY(1.25);
+    filter: blur(1px) brightness(1.2);
+  }
+}
+
+@keyframes core-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 
+      0 0 35px rgba(139, 92, 246, 0.85),
+      0 0 70px rgba(139, 92, 246, 0.45),
+      inset 0 0 15px rgba(167, 139, 250, 0.5);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 
+      0 0 50px rgba(139, 92, 246, 0.95),
+      0 0 90px rgba(139, 92, 246, 0.6),
+      inset 0 0 25px rgba(167, 139, 250, 0.7);
+  }
+}
+
+/* Reflect AI Styled Blackhole Portal Core */
+.portal-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.portal-core {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: #000000;
+  animation: core-pulse 4s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.portal-ring-outer {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(167, 139, 250, 0.15);
+  border-radius: 50%;
+  animation: spin-clockwise 25s linear infinite;
+  z-index: 3;
+}
+
+.portal-ring-outer::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: #a78bfa;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #a78bfa;
+}
+
+.portal-ring-inner {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border: 1px dashed rgba(167, 139, 250, 0.25);
+  border-radius: 50%;
+  animation: spin-counterclockwise 15s linear infinite;
+  z-index: 4;
+}
+
+/* Horizontal Lens Flare / Accretion Disk */
+.portal-horizontal-flare {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  height: 8px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(139, 92, 246, 0.15) 20%, 
+    rgba(167, 139, 250, 0.95) 50%, 
+    rgba(139, 92, 246, 0.15) 80%, 
+    transparent 100%
+  );
+  box-shadow: 
+    0 0 20px rgba(167, 139, 250, 0.95),
+    0 0 40px rgba(139, 92, 246, 0.6),
+    0 0 80px rgba(139, 92, 246, 0.4);
+  filter: blur(1px);
+  animation: flare-glow 5s ease-in-out infinite;
+  z-index: 6;
+}
+
+/* Ambient Radial Glow Layer */
+.portal-ambient-glow {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(99, 102, 241, 0.05) 50%, transparent 80%);
+  filter: blur(50px);
+  z-index: 2;
+}
+
+/* Custom premium classes and Utilities */
+@utility liquid-glass {
+  background: rgba(12, 12, 22, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+@utility glass-pill {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  padding: 5px 16px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(167, 139, 250, 0.95);
+}
+
+@utility glow-border-subtle {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.35) 0%, rgba(139, 92, 246, 0.15) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030307;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.45);
+}
+
+/* Starry Particles Background overlay - MUST ALWAYS be used as a standalone child overlay inside sections to prevent absolute layout collapses! */
+.subtle-space-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 80px 80px;
+  background-position: center;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 1;
+}
