@@ -19,19 +19,19 @@ export default function Contact() {
   const socials = [
     {
       name: "GitHub",
-      url: "https://github.com",
+      url: "https://github.com/SwanandD1929",
       icon: Github,
       color: "hover:border-violet-500/30 hover:shadow-[0_0_20px_rgba(139,92,246,0.15)]",
     },
     {
       name: "LinkedIn",
-      url: "https://linkedin.com",
+      url: "https://www.linkedin.com/in/swanand-dindore-a29151376/",
       icon: Linkedin,
       color: "hover:border-indigo-500/30 hover:shadow-[0_0_20px_rgba(99,102,241,0.15)]",
     },
     {
       name: "YouTube",
-      url: "https://youtube.com",
+      url: "http://www.youtube.com/@SwanandsCreativity",
       icon: Youtube,
       color: "hover:border-pink-500/30 hover:shadow-[0_0_20px_rgba(236,72,153,0.15)]",
     },

@@ -48,7 +48,7 @@ export default function Navbar() {
         {/* Right: Quick Links */}
         <div className="hidden md:flex items-center gap-2.5">
           <a
-            href="https://github.com"
+            href="https://github.com/SwanandD1929"
             target="_blank"
             rel="noopener noreferrer"
             className="p-2 rounded-full hover:bg-white/5 text-white/60 hover:text-white transition-colors duration-300"
@@ -56,7 +56,7 @@ export default function Navbar() {
             <Github className="w-3.5 h-3.5" />
           </a>
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/swanand-dindore-a29151376/"
             target="_blank"
             rel="noopener noreferrer"
             className="p-2 rounded-full hover:bg-white/5 text-white/60 hover:text-white transition-colors duration-300"
@@ -64,7 +64,7 @@ export default function Navbar() {
             <Linkedin className="w-3.5 h-3.5" />
           </a>
           <a
-            href="https://youtube.com"
+            href="http://www.youtube.com/@SwanandsCreativity"
             target="_blank"
             rel="noopener noreferrer"
             className="p-2 rounded-full hover:bg-white/5 text-white/60 hover:text-white transition-colors duration-300"
